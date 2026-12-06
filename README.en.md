@@ -10,8 +10,11 @@
 
 SeerrCatalog sits between Jellyseerr, Stremio and your streaming sources. It exposes Jellyseerr requests through Jellyfin / Radarr / Sonarr compatible APIs, builds a personal Stremio catalog and checks actual stream availability before marking media as available.
 
+Direct additions from [Scrob Arvio](https://github.com/Aerya/scrob-arvio) are also supported: see the [Scrob connector](#scrob-connector).
+
 ## Contents
 
+- [Scrob connector](#scrob-connector)
 - [How it works](#how-it-works)
 - [Features](#features)
 - [Installation](#installation)
@@ -404,6 +407,22 @@ Only torrents with a usable **infoHash** (or magnet hash) and actual HTTP stream
 Prowlarr credentials remain server-side and are never returned by settings APIs. Connection tests use saved settings. Delegation requires a version of [Remix](https://github.com/Aerya/Ether-Remix) supporting `/api/integrations/seerrcatalog/v1/search`.
 
 ## Scrob connector
+
+The connector is available in [Scrob Arvio](https://github.com/Aerya/scrob-arvio). It is proposed for upstream Scrob in [PR #605](https://github.com/ellite/scrob/pull/605); an open PR does not mean that an official release includes it.
+
+1. Update SeerrCatalog and Scrob Arvio, configure the TMDB key and create a SeerrCatalog user.
+2. Open **Settings → Connect to Scrob** and copy the URL and API key using the copy buttons.
+3. In **Scrob → Connections → Media Managers → SeerrCatalog**, paste both values and click **Test and retrieve**.
+4. Map each Scrob user to a SeerrCatalog account, enable direct additions and save. If Seerr is enabled in Scrob, disable and save it before enabling SeerrCatalog.
+5. Request a movie or series from Scrob Web or [Scrobr iOS](https://github.com/Aerya/scrobr). It is added to the personal catalog; availability then depends on the configured sources.
+
+Testing is read-only. Use this SeerrCatalog instance's key, not the Seerr, TMDB or Ether-Remix sharing key. The URL must be reachable from the Scrob server without a `/radarr`, `/sonarr` or `/user/...` suffix. Only one Seerr/SeerrCatalog destination can be enabled in Scrob. Series are added as whole titles; partial-season requests and titles without a TMDB ID are unsupported.
+
+![Connect to Scrob and TMDB settings](docs/screenshots/seerrcatalog-settings.png)
+
+![Connector setup in Scrob Arvio](docs/screenshots/seerrcatalog-connection.png)
+
+### Integration API
 
 In SeerrCatalog settings, **Connect to Scrob** provides the base URL and API key with copy buttons. Paste them into **Scrob → Connections → SeerrCatalog**, then test the connection and associate your account. The address must be reachable from the Scrob server.
 
