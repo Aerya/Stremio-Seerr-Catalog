@@ -149,6 +149,27 @@
         </div>
         <div class="card settings-panel-grid">
 
+          <div class="settings-section scrob-settings">
+            <h3><span data-i18n="scrob_connection">Connect to Scrob</span></h3>
+            <p class="hint" data-i18n="scrob_connection_hint">In Scrob, open Connections → SeerrCatalog and paste these values. Then test the connection and associate your account.</p>
+            <div class="settings-item">
+              <label for="scrob-base-url" data-i18n="scrob_base_url">SeerrCatalog base URL</label>
+              <div class="input-group">
+                <input id="scrob-base-url" type="url" readonly>
+                <button class="btn btn-secondary btn-small" onclick="copyToClipboard(document.getElementById('scrob-base-url').value, this)" data-i18n="copy">Copy</button>
+              </div>
+              <p class="hint" data-i18n="scrob_base_url_hint">Use an address reachable from the Scrob server, without /radarr, /sonarr or /user/…</p>
+            </div>
+            <div class="settings-item">
+              <label for="scrob-api-key" data-i18n="scrob_api_key">SeerrCatalog API key</label>
+              <div class="input-group">
+                <input id="scrob-api-key" type="password" readonly autocomplete="off">
+                <button class="btn btn-secondary btn-small" onclick="copyToClipboard(document.getElementById('scrob-api-key').value, this)" data-i18n="copy">Copy</button>
+              </div>
+              <p class="hint" data-i18n="scrob_api_key_hint">This instance key allows access to all catalogs. Keep it private. It is the same key used by the Radarr/Sonarr integrations.</p>
+            </div>
+          </div>
+
           <div class="settings-section tmdb-settings">
             <h3><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/tmdb.webp" alt="TMDB"
                 class="section-icon"> <span data-i18n="tmdb_config">TMDB Configuration</span></h3>
@@ -935,6 +956,9 @@
       const cfg = await res.json();
       document.getElementById('tmdb-status').textContent = cfg.tmdbConfigured ? `✅ ${t('tmdb_configured')}` : `❌ ${t('tmdb_not_configured')}`;
       if (cfg.tmdbKey) document.getElementById('tmdb-key').value = cfg.tmdbKey;
+
+      document.getElementById('scrob-base-url').value = cfg.baseUrl || location.origin;
+      document.getElementById('scrob-api-key').value = cfg.apiKey || '';
 
       // Populate API keys in all user cards
       if (cfg.apiKey) {

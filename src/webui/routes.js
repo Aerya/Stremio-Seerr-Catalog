@@ -274,6 +274,7 @@ router.get('/api/config', (req, res) => {
     res.json({
         tmdbConfigured: tmdb.isConfigured(db),
         tmdbKey: tmdbKey ? '•'.repeat(Math.min(tmdbKey.length, 20)) : null,
+        baseUrl: (process.env.BASE_URL || '').replace(/\/+$/, ''),
         apiKey: process.env.API_KEY || 'seerrcatalog-api-key',
         version: '1.4.0'
     });
