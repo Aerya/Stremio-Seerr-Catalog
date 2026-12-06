@@ -62,6 +62,15 @@ const apiKeyAuth = (req, res, next) => {
     res.status(401).json({ error: 'Invalid API key' });
 };
 
+// Dedicated API avoids legacy Radarr/Sonarr cross-user catalogue queries.
+require('./api/scrob').mount(app, {
+    db,
+    apiKey: API_KEY,
+    getDetails: require('./services/tmdb').getTMDBDetails,
+    getSeasons: require('./services/tmdb').getTVShowSeasons,
+    checkStreams: require('./services/streamChecker').handleInitialStreamCheck,
+});
+
 // Radarr API (API key auth) - Global (assigns to admin user)
 app.use('/radarr', apiKeyAuth, radarrRoutes);
 

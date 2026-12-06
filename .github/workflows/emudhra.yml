@@ -31,3 +31,5 @@ jobs:
         run: python3 security/emudhra/check-image.py emudhra-check --runtime "$RUNTIME" --python "$PYTHON"
       - name: Vérifier les volumes neufs et la compatibilité root existante
         run: python3 security/test-container-permissions.py emudhra-check seerr
+      - name: Vérifier le contrat du connecteur Scrob
+        run: docker run --rm emudhra-check node --test src/api/scrob.test.js

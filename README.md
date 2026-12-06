@@ -424,3 +424,13 @@ Article et captures d'écran : [UpAndClear — SeerrCatalog, l'addon Over/Jelly/
 ## Licence
 
 MIT — voir [LICENSE](LICENSE).
+
+## Connecteur Scrob
+
+L'API `/api/integrations/scrob/v1` permet au connecteur Scrob d'ajouter directement des films et séries à un catalogue personnel. Toutes ses routes exigent la clé API de l'instance dans l'en-tête `X-Api-Key`. Cette clé donne un accès d'intégration à l'ensemble des comptes : la conserver côté serveur dans les réglages administrateur Scrob.
+
+- `GET /users` : noms et identifiants uniquement ; test sans modification ni demande.
+- `GET /users/:userId/media/:type/:tmdbId` : présence et disponibilité dans ce catalogue précis.
+- `POST /users/:userId/media/:type/:tmdbId` avec `{}` : ajout d'un titre entier, puis vérification des sources existante. `type` vaut `movie` ou `series`.
+
+Les utilisateurs inexistants sont refusés, les catalogues sont séparés et un doublon conserve la décision de disponibilité. Les métadonnées proviennent de TMDB : configurer sa clé dans SeerrCatalog. Aucun identifiant de session ni secret utilisateur n'est renvoyé. Cet ajout direct ne passe pas par les validations de Seerr ; le parcours Seerr existant reste disponible séparément. Les réglages de partage/recherche Ether-Remix restent indépendants et ne sont pas modifiés par le connecteur.
