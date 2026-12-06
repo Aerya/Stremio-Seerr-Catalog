@@ -402,3 +402,13 @@ Results are deduplicated across providers. Two distinct releases permanently con
 Only torrents with a usable **infoHash** (or magnet hash) and actual HTTP streams from Remix are counted. NZB results and torrents without usable hashes are excluded; no downloads are triggered. Release discovery does not guarantee playback or debrid cache availability. Prowlarr does not automatically add these sources to Stremio playback addons: SeerrCatalog remains a catalogue addon. A complementary provider counts as one source toward the minimum source threshold.
 
 Prowlarr credentials remain server-side and are never returned by settings APIs. Connection tests use saved settings. Delegation requires a version of [Remix](https://github.com/Aerya/Ether-Remix) supporting `/api/integrations/seerrcatalog/v1/search`.
+
+## Scrob connector
+
+The `/api/integrations/scrob/v1` API supports direct movie and series additions to personal catalogues. Every route requires the instance API key in the `X-Api-Key` header. Keep this integration credential on the Scrob server: it grants access to all accounts.
+
+- `GET /users` returns account IDs and names only, without modifying anything.
+- `GET /users/:userId/media/:type/:tmdbId` checks presence and availability in that specific catalogue.
+- `POST /users/:userId/media/:type/:tmdbId` with `{}` adds a whole title and schedules the existing source check. Type is `movie` or `series`.
+
+Unknown users are rejected, catalogues are isolated and duplicates preserve confirmed availability. Configure the TMDB API key for metadata lookup. This direct path does not use Seerr approvals. Existing Seerr integrations and independent Ether-Remix sharing/search settings are unchanged.
