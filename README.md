@@ -427,6 +427,8 @@ MIT — voir [LICENSE](LICENSE).
 
 ## Connecteur Scrob
 
+Dans les paramètres de SeerrCatalog, le bloc **Connexion à Scrob** fournit l’adresse de base et la clé API avec des boutons de copie. Collez-les dans **Scrob → Connexions → SeerrCatalog**, puis testez la connexion et associez votre compte. L’adresse doit être accessible depuis le serveur Scrob.
+
 L'API `/api/integrations/scrob/v1` permet au connecteur Scrob d'ajouter directement des films et séries à un catalogue personnel. Toutes ses routes exigent la clé API de l'instance dans l'en-tête `X-Api-Key`. Cette clé donne un accès d'intégration à l'ensemble des comptes : la conserver côté serveur dans les réglages administrateur Scrob.
 
 - `GET /users` : noms et identifiants uniquement ; test sans modification ni demande.

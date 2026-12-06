@@ -1509,3 +1509,5 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
   .media-card, .nav-pill, .btn, .filter-pill, .type-pill, .addon-header::after { transition: none; }
   .media-card:hover, .btn-primary:hover { transform: none; }
 }
+
+.scrob-settings label { display: block; margin-bottom: .5rem; font-size: .84rem; font-weight: 650; }

@@ -3,6 +3,13 @@
  */
 const translations = {
     en: {
+        scrob_connection: "Connect to Scrob",
+        scrob_connection_hint: "In Scrob, open Connections → SeerrCatalog and paste these values. Then test the connection and associate your account.",
+        scrob_base_url: "SeerrCatalog base URL",
+        scrob_base_url_hint: "Use an address reachable from the Scrob server, without /radarr, /sonarr or /user/…",
+        scrob_api_key: "SeerrCatalog API key",
+        scrob_api_key_hint: "This instance key allows access to all catalogs. Keep it private. It is the same key used by the Radarr/Sonarr integrations.",
+
         submaker_accept: "Without a primary source: accept VO + verified SubMaker subtitles through Remix",
         submaker_language: "Subtitle language (ISO code)",
         submaker_hint: "Enable SubMaker and its scope in Remix. Pending translations do not count as available. This addon serves the subtitles; refresh its installation in Stremio.",
@@ -234,6 +241,13 @@ const translations = {
     },
 
     fr: {
+        scrob_connection: "Connexion à Scrob",
+        scrob_connection_hint: "Dans Scrob, ouvrez Connexions → SeerrCatalog et collez ces valeurs. Testez ensuite la connexion et associez votre compte.",
+        scrob_base_url: "Adresse de base de SeerrCatalog",
+        scrob_base_url_hint: "Utilisez une adresse accessible depuis le serveur Scrob, sans /radarr, /sonarr ni /user/…",
+        scrob_api_key: "Clé API de SeerrCatalog",
+        scrob_api_key_hint: "Cette clé de l’instance donne accès à tous les catalogues. Gardez-la privée. Elle est identique à celle des intégrations Radarr/Sonarr.",
+
         submaker_accept: "Sans source principale : accepter VO + sous-titres SubMaker vérifiés via Remix",
         submaker_language: "Langue des sous-titres (code ISO)",
         submaker_hint: "Activez SubMaker et son périmètre dans Remix. Une traduction en attente ne compte pas comme disponible. Les sous-titres sont servis par cet addon ; actualisez son installation Stremio.",

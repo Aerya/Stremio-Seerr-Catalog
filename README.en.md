@@ -405,6 +405,8 @@ Prowlarr credentials remain server-side and are never returned by settings APIs.
 
 ## Scrob connector
 
+In SeerrCatalog settings, **Connect to Scrob** provides the base URL and API key with copy buttons. Paste them into **Scrob → Connections → SeerrCatalog**, then test the connection and associate your account. The address must be reachable from the Scrob server.
+
 The `/api/integrations/scrob/v1` API supports direct movie and series additions to personal catalogues. Every route requires the instance API key in the `X-Api-Key` header. Keep this integration credential on the Scrob server: it grants access to all accounts.
 
 - `GET /users` returns account IDs and names only, without modifying anything.
