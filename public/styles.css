@@ -1401,7 +1401,6 @@ body {
 .user-stremio.stremio-disconnected { color: #f4b978 !important; }
 
 .settings-panel-grid { padding: 0; border: 0; background: transparent; box-shadow: none; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: stretch; gap: 1rem; }
-.settings-panel-grid .tmdb-settings,
 .settings-panel-grid .remix-settings { grid-column: 1 / -1; }
 .settings-section { padding: 1.25rem; margin: 0; border-radius: 14px; border: 1px solid var(--border); background: rgba(21,25,39,.91); min-width: 0; }
 .settings-section h3 { font-size: 1.02rem; letter-spacing: -.015em; padding-bottom: 1rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; margin-bottom: 1.15rem; }
@@ -1417,8 +1416,8 @@ body {
 /* Settings: compact credentials, paired integrations and a full-width Remix card. */
 .settings-panel-grid .settings-item { padding: 0; border: 0; border-radius: 0; background: none; margin-top: 1.25rem; }
 .settings-panel-grid .settings-item:first-of-type { margin-top: 0; }
-.settings-panel-grid .tmdb-settings { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr); align-items: center; gap: 1.5rem; }
-.settings-panel-grid .tmdb-settings h3 { border: 0; margin: 0; padding: 0; }
+.settings-panel-grid .tmdb-settings { display: block; }
+
 .settings-panel-grid .tmdb-settings .settings-item { margin: 0; }
 .settings-panel-grid :is(input:not([type="checkbox"]), select, .btn) { min-height: 42px; }
 .settings-panel-grid input[type="checkbox"] { accent-color: var(--accent); flex-shrink: 0; width: 16px; height: 16px; }
