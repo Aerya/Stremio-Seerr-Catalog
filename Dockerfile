@@ -1,4 +1,4 @@
-FROM node:22.23.5-alpine
+FROM node:22.24.0-alpine
 
 # eMudhra: refresh both the CA sources and the generated bundle.
 RUN apk add --no-cache --upgrade ca-certificates ca-certificates-bundle \
